@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telecomunicaciones — Guía de Estudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0c10;
+  --surface:#111318;
+  --surface2:#181c23;
+  --border:#ffffff12;
+  --border-hover:#ffffff28;
+  --text:#e8eaf0;
+  --muted:#7a7f8e;
+  --dim:#3a3f4e;
+
+  --blue:#4a9eff;
+  --blue-bg:#0d1f3a;
+  --blue-dim:#1a3555;
+
+  --teal:#2dd4a0;
+  --teal-bg:#0a2720;
+  --teal-dim:#123d30;
+
+  --amber:#f5a623;
+  --amber-bg:#2a1d08;
+  --amber-dim:#3d2c0f;
+
+  --coral:#ff6b5b;
+  --coral-bg:#2a110e;
+  --coral-dim:#3d1a17;
+
+  --purple:#a78bfa;
+  --purple-bg:#1a1030;
+  --purple-dim:#2d1f4a;
+
+  --pink:#f472b6;
+  --pink-bg:#2a0f1e;
+  --pink-dim:#3d1630;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0;
+  padding:0 2rem;
+  height:52px;
+  overflow-x:auto;
+}
+nav::-webkit-scrollbar{display:none}
+
+.nav-brand{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  margin-right:2rem;
+  letter-spacing:.05em;
+}
+
+.nav-tabs{display:flex;gap:0}
+.nav-tab{
+  font-size:12.5px;
+  font-weight:500;
+  padding:0 1rem;
+  height:52px;
+  display:flex;align-items:center;
+  cursor:pointer;
+  color:var(--muted);
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+  white-space:nowrap;
+  border-top:none;border-left:none;border-right:none;
+  background:none;
+  font-family:'DM Sans',sans-serif;
+}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--text);border-bottom-color:var(--blue)}
+
+/* ── HERO ── */
+.hero{
+  padding:120px 2rem 60px;
+  max-width:900px;
+  margin:0 auto;
+}
+.hero-tag{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:.15em;
+  color:var(--blue);
+  text-transform:uppercase;
+  margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--blue)}
+.hero h1{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(28px,4vw,48px);
+  font-weight:700;
+  line-height:1.15;
+  color:#fff;
+  margin-bottom:1rem;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  font-size:16px;
+  color:var(--muted);
+  max-width:520px;
+  line-height:1.7;
+  margin-bottom:2rem;
+}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.hero-pill{
+  font-size:11.5px;
+  padding:4px 12px;
+  border-radius:20px;
+  border:1px solid var(--border-hover);
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .2s;
+}
+.hero-pill:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── SECTIONS ── */
+section{
+  max-width:960px;
+  margin:0 auto;
+  padding:60px 2rem;
+  display:none;
+}
+section.visible{display:block}
+
+.section-header{
+  display:flex;align-items:baseline;gap:1rem;
+  margin-bottom:2rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.section-header h2{
+  font-family:'Space Mono',monospace;
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+}
+.section-header .count{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* ── CARDS GRID ── */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:12px;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color .2s,background .2s;
+  position:relative;
+}
+.card:hover{border-color:var(--border-hover)}
+.card.open{border-color:var(--border-hover)}
+
+.card-stripe{height:3px;width:100%}
+.card-head{padding:16px 18px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+
+.card-title-wrap{}
+.card-title{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.card-sub{font-size:11.5px;color:var(--muted);line-height:1.4}
+
+.badge{
+  font-size:10px;font-weight:500;
+  padding:3px 8px;border-radius:20px;
+  white-space:nowrap;flex-shrink:0;margin-top:2px;
+}
+
+.chevron-btn{
+  background:none;border:none;cursor:pointer;
+  color:var(--muted);font-size:18px;
+  transition:transform .25s, color .2s;
+  padding:2px;line-height:1;
+  flex-shrink:0;
+}
+.card.open .chevron-btn{transform:rotate(180deg);color:var(--text)}
+
+.card-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease;
+}
+.card.open .card-body{max-height:600px}
+
+.card-body-inner{
+  padding:0 18px 16px;
+  border-top:1px solid var(--border);
+}
+
+.def{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 10px}
+
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.spec{background:var(--surface2);border-radius:6px;padding:7px 10px}
+.spec-l{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.spec-v{font-size:12px;font-weight:500;color:var(--text)}
+
+.uses-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:10px 0 5px}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-size:11px;padding:2px 9px;border-radius:20px;border:1px solid var(--border-hover);color:var(--muted)}
+
+.tip-box{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:7px;
+  border-left:3px solid;
+  border-top:none;border-right:none;border-bottom:none;
+  font-size:12px;
+  line-height:1.55;
+  font-style:italic;
+}
+
+/* ── QUICK REF TABLE ── */
+.qref-wrap{overflow-x:auto;margin-top:1.5rem}
+.qref{
+  width:100%;border-collapse:collapse;
+  font-size:13px;
+}
+.qref th{
+  text-align:left;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--muted);
+  padding:8px 14px;
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+.qref td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+  color:var(--muted);
+}
+.qref tr:hover td{background:var(--surface);color:var(--text)}
+.qref td:first-child{
+  font-family:'Space Mono',monospace;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--text);
+  white-space:nowrap;
+}
+.tag{
+  display:inline-block;font-size:10px;font-weight:500;
+  padding:2px 7px;border-radius:20px;margin-right:3px;
+}
+
+/* ── CHEATSHEET ── */
+.cheat-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;
+  margin-top:1rem;
+}
+.cheat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px 18px;
+}
+.cheat-title{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  color:var(--blue);
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.cheat-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:5px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12.5px;
+}
+.cheat-row:last-child{border-bottom:none}
+.cheat-key{color:var(--muted)}
+.cheat-val{
+  font-family:'Space Mono',monospace;
+  font-size:11.5px;
+  color:var(--text);
+  text-align:right;
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;
+  padding:2rem;
+  color:var(--dim);
+  font-size:12px;
+  font-family:'Space Mono',monospace;
+  border-top:1px solid var(--border);
+  margin-top:2rem;
+}
+
+/* colors helpers */
+.stripe-blue{background:var(--blue)}
+.stripe-teal{background:var(--teal)}
+.stripe-amber{background:var(--amber)}
+.stripe-coral{background:var(--coral)}
+.stripe-purple{background:var(--purple)}
+.stripe-pink{background:var(--pink)}
+
+.badge-blue{background:var(--blue-dim);color:var(--blue)}
+.badge-teal{background:var(--teal-dim);color:var(--teal)}
+.badge-amber{background:var(--amber-dim);color:var(--amber)}
+.badge-coral{background:var(--coral-dim);color:var(--coral)}
+.badge-purple{background:var(--purple-dim);color:var(--purple)}
+.badge-pink{background:var(--pink-dim);color:var(--pink)}
+
+.tip-blue{background:var(--blue-bg);border-color:var(--blue);color:#90c4ff}
+.tip-teal{background:var(--teal-bg);border-color:var(--teal);color:#7ee8c8}
+.tip-amber{background:var(--amber-bg);border-color:var(--amber);color:#f5c97a}
+.tip-coral{background:var(--coral-bg);border-color:var(--coral);color:#ff9e94}
+.tip-purple{background:var(--purple-bg);border-color:var(--purple);color:#c4b0fc}
+.tip-pink{background:var(--pink-bg);border-color:var(--pink);color:#f8a8d0}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">// TELECOM</span>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('home',this)">Inicio</button>
+    <button class="nav-tab" onclick="showSection('guiados',this)">Medios guiados</button>
+    <button class="nav-tab" onclick="showSection('noguiados',this)">Medios no guiados</button>
+    <button class="nav-tab" onclick="showSection('mux',this)">Multiplexores</button>
+    <button class="nav-tab" onclick="showSection('acceso',this)">Métodos de acceso</button>
+    <button class="nav-tab" onclick="showSection('cheat',this)">Cheatsheet</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="visible">
+  <div class="hero" style="padding-top:80px">
+    <div class="hero-tag">Guía de estudio</div>
+    <h1>Telecomu&shy;<span>nicaciones</span></h1>
+    <p>Referencia rápida de medios de transmisión, multiplexores y métodos de acceso. Navegá por sección o usá el cheatsheet para repasar antes del examen.</p>
+    <div class="hero-pills">
+      <span class="hero-pill" onclick="showSection('guiados',null)">Medios guiados →</span>
+      <span class="hero-pill" onclick="showSection('noguiados',null)">Medios no guiados →</span>
+      <span class="hero-pill" onclick="showSection('mux',null)">Multiplexores →</span>
+      <span class="hero-pill" onclick="showSection('acceso',null)">Métodos de acceso →</span>
+      <span class="hero-pill" onclick="showSection('cheat',null)">Cheatsheet →</span>
+    </div>
+  </div>
+
+  <div style="max-width:900px;margin:0 auto;padding:0 2rem 4rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px">
+        <div style="font-family:'Space Mono',monospace;font-size:28px;font-weight:700;color:var(--blue)">4</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px">Medios guiados</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px">
+        <div style="font-family:'Space Mono',monospace;font-size:28px;font-weight:700;color:var(--teal)">6</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px">Medios no guiados</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px">
+        <div style="font-family:'Space Mono',monospace;font-size:28px;font-weight:700;color:var(--amber)">7</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px">Multiplexores</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px">
+        <div style="font-family:'Space Mono',monospace;font-size:28px;font-weight:700;color:var(--purple)">9</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px">Métodos de acceso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIOS GUIADOS -->
+<section id="guiados">
+  <div class="section-header">
+    <h2>Medios guiados</h2>
+    <span class="count">— señal confinada en un conductor físico</span>
+  </div>
+  <div class="cards" id="guiados-cards"></div>
+</section>
+
+<!-- MEDIOS NO GUIADOS -->
+<section id="noguiados">
+  <div class="section-header">
+    <h2>Medios no guiados</h2>
+    <span class="count">— señal se propaga por el aire / espacio</span>
+  </div>
+  <div class="cards" id="noguiados-cards"></div>
+</section>
+
+<!-- MULTIPLEXORES -->
+<section id="mux">
+  <div class="section-header">
+    <h2>Multiplexores</h2>
+    <span class="count">— técnicas para compartir un canal</span>
+  </div>
+  <div class="cards" id="mux-cards"></div>
+</section>
+
+<!-- MÉTODOS DE ACCESO -->
+<section id="acceso">
+  <div class="section-header">
+    <h2>Métodos de acceso</h2>
+    <span class="count">— cómo múltiples usuarios comparten el medio</span>
+  </div>
+
+  <div class="cards" id="acceso-cards"></div>
+
+  <div style="margin-top:2rem">
+    <div class="section-header" style="margin-top:2rem">
+      <h2 style="font-size:15px">Referencia rápida — acceso múltiple</h2>
+    </div>
+    <div class="qref-wrap">
+      <table class="qref">
+        <thead>
+          <tr>
+            <th>Método</th>
+            <th>Nombre completo</th>
+            <th>Clave de identificación</th>
+            <th>Uso típico</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>CSMA</td><td>Carrier Sense Multiple Access</td><td>Escucha antes de transmitir</td><td>Ethernet, WiFi</td></tr>
+          <tr><td>FDMA</td><td>Frequency Division MA</td><td>Banda fija por usuario</td><td>1G, satélite analógico</td></tr>
+          <tr><td>TDMA</td><td>Time Division MA</td><td>Turno de tiempo fijo</td><td>GSM (2G)</td></tr>
+          <tr><td>CDMA</td><td>Code Division MA</td><td>Código único, todos a la vez</td><td>3G / IS-95</td></tr>
+          <tr><td>WCDMA</td><td>Wideband CDMA</td><td>CDMA banda ancha</td><td>UMTS / 3G</td></tr>
+          <tr><td>OFDMA</td><td>Orthogonal FDM Access</td><td>Subportadoras dinámicas</td><td>LTE (4G), WiFi 6</td></tr>
+          <tr><td>SCPC</td><td>Single Channel Per Carrier</td><td>1 canal = 1 portadora</td><td>Satélite simple</td></tr>
+          <tr><td>MCPC</td><td>Multiple Channel Per Carrier</td><td>N canales en 1 portadora</td><td>Satélite eficiente</td></tr>
+          <tr><td>DAMA</td><td>Demand Assigned MA</td><td>Asignación bajo demanda</td><td>VSAT / satélite</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CHEATSHEET -->
+<section id="cheat">
+  <div class="section-header">
+    <h2>Cheatsheet de examen</h2>
+    <span class="count">— patrones de decisión rápida</span>
+  </div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cheat-title">Distancia → cable</div>
+      <div class="cheat-row"><span class="cheat-key">Dentro del edificio</span><span class="cheat-val">UTP Cat6</span></div>
+      <div class="cheat-row"><span class="cheat-key">Entre edificios / piso</span><span class="cheat-val">Fibra multimodo</span></div>
+      <div class="cheat-row"><span class="cheat-key">Entre ciudades / bancos</span><span class="cheat-val">Fibra monomodo</span></div>
+      <div class="cheat-row"><span class="cheat-key">TV / antena / CCTV</span><span class="cheat-val">Coaxial</span></div>
+      <div class="cheat-row"><span class="cheat-key">Transatlántico</span><span class="cheat-val">Fibra submarina (SMF)</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-title">Sin cable → inalámbrico</div>
+      <div class="cheat-row"><span class="cheat-key">Local en edificio</span><span class="cheat-val">WiFi</span></div>
+      <div class="cheat-row"><span class="cheat-key">Dos puntos fijos</span><span class="cheat-val">Microondas p2p</span></div>
+      <div class="cheat-row"><span class="cheat-key">TV / broadcasting</span><span class="cheat-val">Satélite GEO</span></div>
+      <div class="cheat-row"><span class="cheat-key">Internet banda ancha</span><span class="cheat-val">Satélite LEO</span></div>
+      <div class="cheat-row"><span class="cheat-key">Mar abierto / yate</span><span class="cheat-val">Satélite GEO (VSAT)</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-title">Generación celular → acceso</div>
+      <div class="cheat-row"><span class="cheat-key">1G</span><span class="cheat-val">FDMA</span></div>
+      <div class="cheat-row"><span class="cheat-key">2G (GSM)</span><span class="cheat-val">TDMA</span></div>
+      <div class="cheat-row"><span class="cheat-key">3G (UMTS)</span><span class="cheat-val">WCDMA</span></div>
+      <div class="cheat-row"><span class="cheat-key">4G (LTE)</span><span class="cheat-val">OFDMA</span></div>
+      <div class="cheat-row"><span class="cheat-key">5G NR</span><span class="cheat-val">OFDMA</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-title">Tecnología → multiplexor</div>
+      <div class="cheat-row"><span class="cheat-key">Fibra óptica</span><span class="cheat-val">WDM / DWDM</span></div>
+      <div class="cheat-row"><span class="cheat-key">WiFi / 4G / TDT</span><span class="cheat-val">OFDM</span></div>
+      <div class="cheat-row"><span class="cheat-key">Bluetooth</span><span class="cheat-val">FHSS</span></div>
+      <div class="cheat-row"><span class="cheat-key">GPS</span><span class="cheat-val">DSSS</span></div>
+      <div class="cheat-row"><span class="cheat-key">Telefonía digital (T1)</span><span class="cheat-val">TDM</span></div>
+      <div class="cheat-row"><span class="cheat-key">Radio FM/AM</span><span class="cheat-val">FDM</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-title">GEO vs LEO</div>
+      <div class="cheat-row"><span class="cheat-key">TV / broadcasting</span><span class="cheat-val">GEO</span></div>
+      <div class="cheat-row"><span class="cheat-key">Streaming interactivo</span><span class="cheat-val">LEO</span></div>
+      <div class="cheat-row"><span class="cheat-key">Yate en el mar</span><span class="cheat-val">GEO</span></div>
+      <div class="cheat-row"><span class="cheat-key">Baja latencia</span><span class="cheat-val">LEO (20-40 ms)</span></div>
+      <div class="cheat-row"><span class="cheat-key">Alta latencia</span><span class="cheat-val">GEO (250-300 ms)</span></div>
+      <div class="cheat-row"><span class="cheat-key">Cobertura masiva</span><span class="cheat-val">GEO (1 sat = 1/3 planeta)</span></div>
+    </div>
+
+    <div class="cheat-card">
+      <div class="cheat-title">Preguntas trampa frecuentes</div>
+      <div class="cheat-row"><span class="cheat-key">Cortar cable submarino</span><span class="cheat-val">Capa 1 OSI (Física)</span></div>
+      <div class="cheat-row"><span class="cheat-key">Antena FM más alta</span><span class="cheat-val">Mayor alcance (LOS)</span></div>
+      <div class="cheat-row"><span class="cheat-key">Bent Pipe = satélite</span><span class="cheat-val">Repetidor pasivo</span></div>
+      <div class="cheat-row"><span class="cheat-key">UTP en banco lejano</span><span class="cheat-val">NO — límite 100 m</span></div>
+      <div class="cheat-row"><span class="cheat-key">TV en yate: LEO o GEO</span><span class="cheat-val">GEO (no necesita baja latencia)</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>UADE · Telecomunicaciones · Guía de estudio</footer>
+
+<script>
+const guiadosData = [
+  {
+    title:"Par trenzado UTP/STP",sub:"Copper twisted pair",
+    stripe:"stripe-amber",badge:"badge-amber",blabel:"Cobre",
+    tip:"stripe-amber",
+    def:"Dos hilos de cobre trenzados para cancelar interferencias electromagnéticas. UTP sin blindaje (más común), STP con malla metálica.",
+    specs:[{l:"Distancia",v:"~100 m"},{l:"Velocidad",v:"Hasta 10 Gbps"},{l:"Costo",v:"Muy bajo"},{l:"EMI",v:"Sensible"}],
+    uses:["LAN de oficina","Ethernet Cat5e / Cat6 / Cat6A","Telefonía interna"],
+    tip_txt:"Red interna de edificio u oficina → UTP Cat6. El más barato y simple para hasta 100 m.",
+    tip_class:"tip-amber"
+  },
+  {
+    title:"Cable coaxial",sub:"Coaxial cable",
+    stripe:"stripe-coral",badge:"badge-coral",blabel:"Cobre apantallado",
+    def:"Conductor central rodeado de aislante, malla metálica y cubierta exterior. Mejor apantallamiento que UTP, tolera más ruido.",
+    specs:[{l:"Distancia",v:"~500 m"},{l:"Velocidad",v:"Hasta ~1 Gbps"},{l:"Costo",v:"Moderado"},{l:"EMI",v:"Buena inmunidad"}],
+    uses:["Cable TV / CATV","Antenas RF","CCTV / seguridad","HFC (ISP de cable)"],
+    tip_txt:"Cable TV, antena o CCTV → coaxial. También si hay mucho ruido eléctrico y UTP no alcanza.",
+    tip_class:"tip-coral"
+  },
+  {
+    title:"Fibra óptica monomodo",sub:"Single-mode fiber (SMF)",
+    stripe:"stripe-blue",badge:"badge-blue",blabel:"Luz",
+    def:"Un solo modo de propagación de luz. Núcleo muy fino (~9 µm). Larguísimas distancias sin repetidores. La respuesta de examen más frecuente.",
+    specs:[{l:"Distancia",v:"100+ km"},{l:"Velocidad",v:"Tbps (con WDM)"},{l:"Costo",v:"Alto"},{l:"EMI",v:"Inmune"}],
+    uses:["Backbones de ISP","Cables submarinos","Unión entre ciudades","Sucursales de banco (>2 km)"],
+    tip_txt:"Distancia larga, alta velocidad, banco o ISP → fibra monomodo. Respuesta correcta casi siempre.",
+    tip_class:"tip-blue"
+  },
+  {
+    title:"Fibra óptica multimodo",sub:"Multi-mode fiber (MMF)",
+    stripe:"stripe-teal",badge:"badge-teal",blabel:"Luz",
+    def:"Múltiples modos de propagación. Núcleo más ancho (~50-62 µm). Distancias cortas, más económica que SMF.",
+    specs:[{l:"Distancia",v:"~550 m (OM4)"},{l:"Velocidad",v:"Hasta 100 Gbps"},{l:"Costo",v:"Moderado-alto"},{l:"EMI",v:"Inmune"}],
+    uses:["Data centers","Campus universitarios","Dentro de edificios grandes"],
+    tip_txt:"Fibra pero corta distancia (campus / edificio) → multimodo. Para todo lo demás → monomodo.",
+    tip_class:"tip-teal"
+  }
+];
+
+const noGuiadosData = [
+  {
+    title:"Radio FM / AM",sub:"Radiodifusión terrestre",
+    stripe:"stripe-purple",badge:"badge-purple",blabel:"RF omnidireccional",
+    def:"Ondas de radio de banda media/alta que se propagan en todas direcciones. AM por reflexión ionosférica (largas distancias), FM en línea de visión.",
+    specs:[{l:"Frecuencia AM",v:"530–1700 kHz"},{l:"Frecuencia FM",v:"88–108 MHz"},{l:"Alcance FM",v:"~50 km"},{l:"Dirección",v:"Omnidireccional"}],
+    uses:["Radio comercial AM/FM","Comunicación de emergencia"],
+    tip_txt:"Antena FM más alta = mayor alcance (LOS). AM puede superar obstáculos por reflexión ionosférica.",
+    tip_class:"tip-purple"
+  },
+  {
+    title:"Microondas terrestres",sub:"Enlace punto a punto (LOS)",
+    stripe:"stripe-amber",badge:"badge-amber",blabel:"RF directiva",
+    def:"Señal de alta frecuencia entre antenas parabólicas alineadas. Requiere línea de visión directa (LOS) entre ambos extremos y zona de Fresnel despejada.",
+    specs:[{l:"Frecuencia",v:"2–40 GHz"},{l:"Alcance",v:"Hasta ~50 km/hop"},{l:"Dirección",v:"Punto a punto"},{l:"Antenas",v:"Parabólicas / Yagi"}],
+    uses:["Enlace entre sucursales bancarias","Backhaul celular","ISP en zonas rurales","Cuando no llega fibra"],
+    tip_txt:"Dos puntos fijos sin fibra disponible → microondas p2p con parabólicas. Caballito–Vicente López = microondas.",
+    tip_class:"tip-amber"
+  },
+  {
+    title:"WiFi / WLAN",sub:"IEEE 802.11 a/b/g/n/ac/ax",
+    stripe:"stripe-blue",badge:"badge-blue",blabel:"RF local",
+    def:"Red de área local inalámbrica. Opera en 2.4 y/o 5 GHz. Acceso múltiple mediante CSMA/CA. WiFi 6 usa OFDMA.",
+    specs:[{l:"Frecuencia",v:"2.4 / 5 / 6 GHz"},{l:"Alcance",v:"~30–100 m"},{l:"Velocidad",v:"Hasta 9.6 Gbps (WiFi 6)"},{l:"Multiplexación",v:"OFDM / OFDMA"}],
+    uses:["Redes domésticas","Oficinas","Hotspots públicos"],
+    tip_txt:"Acceso inalámbrico local dentro de un edificio → WiFi. No apto para distancias largas entre sucursales.",
+    tip_class:"tip-blue"
+  },
+  {
+    title:"Satélite GEO",sub:"Geoestacionario — ~35.786 km",
+    stripe:"stripe-coral",badge:"badge-coral",blabel:"Satélite",
+    def:"Satélite en órbita geoestacionaria. Estático respecto a la Tierra. Cubre 1/3 del planeta con un solo satélite. Alta latencia.",
+    specs:[{l:"Altitud",v:"~35.786 km"},{l:"Latencia",v:"250–300 ms (1 salto)"},{l:"Cobertura",v:"1/3 del planeta"},{l:"Antena",v:"Fija, dirección constante"}],
+    uses:["TV satelital","VSAT empresarial","Zonas sin infraestructura","Yates / mar abierto"],
+    tip_txt:"TV, broadcasting, mar abierto → GEO. Latencia alta: no apto para gaming ni VoIP de calidad.",
+    tip_class:"tip-coral"
+  },
+  {
+    title:"Satélite LEO",sub:"Órbita baja — 200–2.000 km",
+    stripe:"stripe-teal",badge:"badge-teal",blabel:"Satélite",
+    def:"Constelación de cientos/miles de satélites en órbita baja. Baja latencia pero cada satélite cubre un área pequeña y se mueve continuamente.",
+    specs:[{l:"Altitud",v:"200–2.000 km"},{l:"Latencia",v:"20–40 ms"},{l:"Cobertura",v:"Constelación"},{l:"Antena",v:"Rastreo activo (tracking)"}],
+    uses:["Internet rural (Starlink)","Comunicaciones militares","IoT global","Streaming interactivo"],
+    tip_txt:"Baja latencia, internet interactivo → LEO (Starlink). Para TV basta GEO. LEO es más caro.",
+    tip_class:"tip-teal"
+  },
+  {
+    title:"Infrarrojo (IR / IrDA)",sub:"Transmisión óptica de corto alcance",
+    stripe:"stripe-pink",badge:"badge-pink",blabel:"Óptico",
+    def:"Transmisión óptica en el espectro infrarrojo. Requiere línea de visión directa. No atraviesa paredes. Velocidades bajas.",
+    specs:[{l:"Alcance",v:"< 1 m a pocos metros"},{l:"Velocidad",v:"Hasta 16 Mbps"},{l:"Obstrucción",v:"No penetra paredes"},{l:"Seguridad",v:"Alta (muy local)"}],
+    uses:["Controles remotos","IrDA (celulares viejos)","Transferencia local de datos"],
+    tip_txt:"Rango muy corto, sin paredes → infrarrojo. Casi obsoleto. Aparece en preguntas sobre medios ópticos.",
+    tip_class:"tip-pink"
+  }
+];
+
+const muxData = [
+  {
+    title:"FDM",sub:"Frequency Division Multiplexing",
+    stripe:"stripe-blue",badge:"badge-blue",blabel:"Frecuencia",
+    def:"Divide el canal en subcanales de frecuencia distintos. Cada señal ocupa su banda de forma continua y simultánea. La base de toda la radio comercial.",
+    specs:[{l:"Dominio",v:"Frecuencia"},{l:"Asignación",v:"Estática"},{l:"Eficiencia",v:"Media"},{l:"Tipo",v:"Analógico"}],
+    uses:["Radio FM / AM","TV analógica","ADSL"],
+    tip_txt:"Canal dividido en frecuencias fijas → FDM. Si mencionan radio o TV analógica → FDM.",
+    tip_class:"tip-blue"
+  },
+  {
+    title:"OFDM",sub:"Orthogonal Frequency Division Multiplexing",
+    stripe:"stripe-teal",badge:"badge-teal",blabel:"Frecuencia",
+    def:"Versión digital de FDM con subportadoras ortogonales solapadas. Inmune a interferencias entre canales (ICI). Base del WiFi y redes móviles modernas.",
+    specs:[{l:"Dominio",v:"Frecuencia"},{l:"Subportadoras",v:"Ortogonales"},{l:"Eficiencia",v:"Alta"},{l:"Tipo",v:"Digital"}],
+    uses:["WiFi 802.11","LTE / 5G","DVB-T (televisión digital)","ADSL2+"],
+    tip_txt:"WiFi moderno, 4G/5G, TDT → OFDM. Es FDM pero digital y con subportadoras ortogonales.",
+    tip_class:"tip-teal"
+  },
+  {
+    title:"WDM",sub:"Wavelength Division Multiplexing",
+    stripe:"stripe-coral",badge:"badge-coral",blabel:"Longitud de onda",
+    def:"Multiplexación por longitud de onda en fibra óptica. Cada señal viaja en un 'color' de luz distinto. DWDM (densa) puede tener 80+ canales.",
+    specs:[{l:"Dominio",v:"Longitud de onda"},{l:"Medio",v:"Solo fibra óptica"},{l:"Velocidad",v:"Tbps"},{l:"Variante",v:"CWDM / DWDM"}],
+    uses:["Fibra óptica backbone","Cables submarinos","ISP core","Data centers"],
+    tip_txt:"Fibra óptica + máximo ancho de banda → WDM. Exclusivo de fibra óptica.",
+    tip_class:"tip-coral"
+  },
+  {
+    title:"TDM",sub:"Time Division Multiplexing",
+    stripe:"stripe-amber",badge:"badge-amber",blabel:"Tiempo",
+    def:"Divide el tiempo en slots fijos y rotativos. Cada usuario tiene su slot aunque no tenga datos. Ineficiente si el tráfico es irregular.",
+    specs:[{l:"Dominio",v:"Tiempo"},{l:"Asignación",v:"Fija / determinista"},{l:"Eficiencia",v:"Baja si hay silencio"},{l:"Tipo",v:"Digital"}],
+    uses:["ISDN","T1 / E1 (telefonía)","SDH / SONET"],
+    tip_txt:"Turnos de tiempo fijos entre usuarios → TDM. Tráfico constante (voz) lo aprovecha bien.",
+    tip_class:"tip-amber"
+  },
+  {
+    title:"STDM",sub:"Statistical Time Division Multiplexing",
+    stripe:"stripe-purple",badge:"badge-purple",blabel:"Tiempo estadístico",
+    def:"TDM estadístico: asigna slots solo a quienes tienen datos. Más eficiente que TDM cuando el tráfico es variable o intermitente.",
+    specs:[{l:"Dominio",v:"Tiempo"},{l:"Asignación",v:"Dinámica"},{l:"Eficiencia",v:"Alta"},{l:"Tipo",v:"Digital"}],
+    uses:["Redes de datos","Frame Relay","Multiplexores inteligentes"],
+    tip_txt:"TDM pero el tráfico es irregular → STDM. Más eficiente porque no desperdicia slots vacíos.",
+    tip_class:"tip-purple"
+  },
+  {
+    title:"FHSS",sub:"Frequency Hopping Spread Spectrum",
+    stripe:"stripe-amber",badge:"badge-amber",blabel:"Espectro ensanchado",
+    def:"La señal 'salta' entre frecuencias en un orden pseudoaleatorio conocido por emisor y receptor. Resistente a interferencias y difícil de interceptar.",
+    specs:[{l:"Técnica",v:"Salto de frecuencia"},{l:"Seguridad",v:"Alta"},{l:"Interferencia",v:"Muy resistente"},{l:"Ejemplo",v:"Bluetooth"}],
+    uses:["Bluetooth","Radios militares","Teléfonos inalámbricos 900 MHz"],
+    tip_txt:"Bluetooth = FHSS. Si la señal salta entre frecuencias aleatoriamente → FHSS.",
+    tip_class:"tip-amber"
+  },
+  {
+    title:"DSSS",sub:"Direct Sequence Spread Spectrum",
+    stripe:"stripe-pink",badge:"badge-pink",blabel:"Espectro ensanchado",
+    def:"Multiplica la señal por un código chip de alta velocidad, ensanchando el espectro. Robusto ante ruido, jamming e interferencias de banda estrecha.",
+    specs:[{l:"Técnica",v:"Código chip"},{l:"Seguridad",v:"Alta"},{l:"Interferencia",v:"Muy resistente"},{l:"Ejemplo",v:"GPS, WiFi 802.11b"}],
+    uses:["GPS","WiFi 802.11b","CDMA original"],
+    tip_txt:"GPS usa DSSS. Si ensanchan el espectro con un código chip → DSSS.",
+    tip_class:"tip-pink"
+  }
+];
+
+const accesoData = [
+  {
+    title:"TDMA",sub:"Time Division Multiple Access",
+    stripe:"stripe-teal",badge:"badge-teal",blabel:"Tiempo",
+    def:"Múltiples usuarios comparten el mismo canal dividido en slots de tiempo. Cada usuario transmite únicamente en su turno asignado.",
+    specs:[{l:"Dominio",v:"Tiempo"},{l:"Asignación",v:"Fija por slot"},{l:"Generación",v:"2G (GSM)"},{l:"Eficiencia",v:"Media"}],
+    uses:["GSM (2G)","DECT","Satélite","IDEN"],
+    tip_txt:"GSM = TDMA. Turnos de tiempo entre usuarios → TDMA.",
+    tip_class:"tip-teal"
+  },
+  {
+    title:"OFDMA",sub:"Orthogonal Frequency Division MA",
+    stripe:"stripe-blue",badge:"badge-blue",blabel:"Frecuencia",
+    def:"Extiende OFDM al acceso múltiple asignando subportadoras distintas a distintos usuarios dinámicamente. Mayor eficiencia espectral.",
+    specs:[{l:"Dominio",v:"Frecuencia"},{l:"Asignación",v:"Dinámica"},{l:"Generación",v:"4G / 5G"},{l:"Eficiencia",v:"Muy alta"}],
+    uses:["LTE (4G)","5G NR","WiFi 6 (802.11ax)"],
+    tip_txt:"4G / 5G / WiFi 6 → OFDMA. Es OFDM + acceso múltiple dinámico.",
+    tip_class:"tip-blue"
+  },
+  {
+    title:"CDMA",sub:"Code Division Multiple Access",
+    stripe:"stripe-purple",badge:"badge-purple",blabel:"Código",
+    def:"Todos los usuarios transmiten simultáneamente en la misma frecuencia, separados por códigos ortogonales únicos (chips). El receptor usa el código para extraer su señal.",
+    specs:[{l:"Dominio",v:"Código"},{l:"Asignación",v:"Código único"},{l:"Generación",v:"3G"},{l:"Eficiencia",v:"Alta"}],
+    uses:["3G (WCDMA / IS-95)","GPS (variante DSSS)"],
+    tip_txt:"3G = WCDMA (variante de CDMA). Todos transmiten a la vez pero con código propio → CDMA.",
+    tip_class:"tip-purple"
+  }
+];
+
+function makeCard(d){
+  const el=document.createElement('div');
+  el.className='card';
+  const specs=d.specs.map(s=>`<div class="spec"><div class="spec-l">${s.l}</div><div class="spec-v">${s.v}</div></div>`).join('');
+  const pills=d.uses.map(u=>`<span class="pill">${u}</span>`).join('');
+  el.innerHTML=`
+    <div class="card-stripe ${d.stripe}"></div>
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-title">${d.title}</div>
+        <div class="card-sub">${d.sub}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <span class="badge ${d.badge}">${d.blabel}</span>
+        <button class="chevron-btn" aria-label="expandir">▾</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <p class="def">${d.def}</p>
+        <div class="specs">${specs}</div>
+        <div class="uses-label">Usos típicos</div>
+        <div class="pills">${pills}</div>
+        <div class="tip-box ${d.tip_class}">${d.tip_txt}</div>
+      </div>
+    </div>
+  `;
+  el.addEventListener('click',()=>el.classList.toggle('open'));
+  return el;
+}
+
+document.getElementById('guiados-cards').append(...guiadosData.map(makeCard));
+document.getElementById('noguiados-cards').append(...noGuiadosData.map(makeCard));
+document.getElementById('mux-cards').append(...muxData.map(makeCard));
+document.getElementById('acceso-cards').append(...accesoData.map(makeCard));
+
+function showSection(id, btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.nav-tab').forEach(t=>{
+      if(t.getAttribute('onclick') && t.getAttribute('onclick').includes("'"+id+"'")) t.classList.add('active');
+    });
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
